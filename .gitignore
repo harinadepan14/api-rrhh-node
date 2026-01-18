@@ -1,0 +1,8 @@
+# Dependencias gigantes (se instalan, no se suben)
+node_modules
+
+# Código compilado (se genera con tsc, no se sube)
+dist
+
+# Secretos y contraseñas (NUNCA subir esto)
+.env
