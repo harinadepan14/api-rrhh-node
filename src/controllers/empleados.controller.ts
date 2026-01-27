@@ -1,5 +1,6 @@
 import {Request, Response} from 'express';
 import {pool} from '../db';
+import { empleadoSchema } from '../schemas/empleado.schema';
 
 
 
@@ -34,14 +35,18 @@ export const consultaIndividual = async (req: Request, res: Response) => {
 
 
 export const registrarContrataciones = async (req:Request,res:Response) => {
-    const datos = req.body; 
+    const resultados = empleadoSchema.safeParse(req.body);
+
+    if(!resultados.success){
+        return res.status(400).json({
+            error: "Datos invalidos",
+            detalles: resultados.error.format()
+        });
+    };
+
+    const datos = resultados.data; 
 
     try{
-
-        if(datos.salario < 0){
-            res.status(400).json({error: "El salario no puede ser negativo"});
-            return;
-        }
 
         const [resultado]: any = await pool.query(
             'INSERT INTO empleados (nombre, cargo, salario, anio_ingreso) VALUES(?,?,?,?)',
